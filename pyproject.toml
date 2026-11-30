@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epoch-cli"
+version = "1.0.0"
+description = "Convert between Unix epoch values and human-readable timestamps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yaroslav Potevskoy" }]
+keywords = ["cli", "epoch", "unix", "timestamp", "date"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+epoch = "epoch:main"
+
+[tool.setuptools]
+py-modules = ["epoch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
