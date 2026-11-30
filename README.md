@@ -3,7 +3,9 @@
 [![CI](https://github.com/synt2x/epoch/actions/workflows/ci.yml/badge.svg)](https://github.com/synt2x/epoch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A tiny CLI that converts Unix epoch values to readable dates and back. Numbers above `10^12` are treated as milliseconds, local time is the default, and `--utc` / `--iso` make the output predictable. Zero dependencies, one file.
+**English** · [Русский](README.ru.md)
+
+⏱️ A tiny CLI that converts Unix epoch values to readable dates and back. Numbers above `10^12` are treated as milliseconds, local time is the default, and `--utc` / `--iso` make the output predictable. Zero dependencies, one file.
 
 ```
 $ epoch 0 --utc
@@ -13,7 +15,7 @@ $ epoch 2026-11-30 --utc
 1795996800
 ```
 
-## Install
+## 🚀 Install
 
 Python 3.10+, zero dependencies.
 
@@ -37,7 +39,7 @@ epoch --version
 
 Or run it in place: `python3 epoch.py --help`.
 
-## Examples
+## ✨ Examples
 
 ```bash
 # 1. Now, as whole seconds (example value)
@@ -58,7 +60,7 @@ printf '0\n1700000000123\n' | epoch --utc
 # 2023-11-14 22:13:20 +0000
 ```
 
-## Usage
+## 🧰 Usage
 
 ```
 epoch [VALUE] [--utc] [--iso]
@@ -71,14 +73,14 @@ epoch [VALUE] [--utc] [--iso]
 | `--iso` | Print timestamps in ISO-8601 form with a `T` separator. |
 | `--version` | Print the version. |
 
-### How values are interpreted
+### 📌 How values are interpreted
 
-- **No `VALUE`**: prints the current epoch in whole seconds. If stdin is a pipe and contains values, each non-empty line is converted instead.
-- **A whole number**: treated as epoch seconds. Absolute values above `10^12` are treated as milliseconds. The result is `YYYY-MM-DD HH:MM:SS +ZZZZ`.
-- **Anything else**: parsed as `YYYY-MM-DD`, `YYYY-MM-DD HH:MM:SS`, or ISO-8601 (including `Z` and explicit offsets). The result is the epoch in whole seconds.
-- Strings without an offset use the local timezone, or UTC with `--utc`. Strings with an offset keep it.
+- 🕒 **No `VALUE`**: prints the current epoch in whole seconds. If stdin is a pipe and contains values, each non-empty line is converted instead.
+- 🔢 **A whole number**: treated as epoch seconds. Absolute values above `10^12` are treated as milliseconds. The result is `YYYY-MM-DD HH:MM:SS +ZZZZ`.
+- 📅 **Anything else**: parsed as `YYYY-MM-DD`, `YYYY-MM-DD HH:MM:SS`, or ISO-8601 (including `Z` and explicit offsets). The result is the epoch in whole seconds.
+- 🌍 Strings without an offset use the local timezone, or UTC with `--utc`. Strings with an offset keep it.
 
-## Exit codes
+## 🚦 Exit codes
 
 | Code | Meaning |
 | --- | --- |
@@ -87,15 +89,15 @@ epoch [VALUE] [--utc] [--iso]
 | `2` | invalid input or a value out of the supported date range |
 | `130` | interrupted with Ctrl+C |
 
-## Behaviour notes
+## 📌 Behaviour notes
 
-- Plain output always ends with the timezone offset, for example `+0300`.
-- `--iso` prints `2026-11-30T12:34:56+03:00`, which round-trips through `datetime.fromisoformat`.
-- An empty or whitespace-only argument is invalid and exits `2`.
-- Reading from stdin stops at the first error; already printed lines stay printed.
-- No network, no temporary files, no root.
+- 🧭 Plain output always ends with the timezone offset, for example `+0300`.
+- 🧾 `--iso` prints `2026-11-30T12:34:56+03:00`, which round-trips through `datetime.fromisoformat`.
+- 🚫 An empty or whitespace-only argument is invalid and exits `2`.
+- 📥 Reading from stdin stops at the first error; already printed lines stay printed.
+- 🔒 No network, no temporary files, no root.
 
-## Development
+## 🧪 Development
 
 ```bash
 make test
@@ -109,6 +111,6 @@ python -m pytest tests -v
 
 The suite covers the current time, epoch `0`, negative epochs, milliseconds, date-only and ISO strings, invalid input, `--utc`, `--iso`, piped stdin, `--version` and `--help`.
 
-## License
+## 📄 License
 
 MIT
