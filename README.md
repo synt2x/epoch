@@ -3,7 +3,6 @@
 [![CI](https://github.com/synt2x/epoch/actions/workflows/ci.yml/badge.svg)](https://github.com/synt2x/epoch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**English** · [Русский](README.ru.md)
 
 ⏱️ A tiny CLI that converts Unix epoch values to readable dates and back. Numbers above `10^12` are treated as milliseconds, local time is the default, and `--utc` / `--iso` make the output predictable. Zero dependencies, one file.
 
